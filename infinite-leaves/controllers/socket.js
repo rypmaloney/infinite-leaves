@@ -106,7 +106,11 @@ const rand_str = (rdm, min, max) => {
 };
 
 const formatURL = (key, prompt, image_order) => {
-    const url = `${process.env.CLOUDFRONT_DOMAIN}/123/${prompt}/${key}-${prompt}-${image_order}.png`;
+    // IMAGE_DIR and IMAGE_EXT pick the image set on the CDN. The defaults are the original
+    // 325px PNGs; set IMAGE_DIR=webp and IMAGE_EXT=webp once the full-size WebP set is uploaded.
+    const dir = process.env.IMAGE_DIR || '123';
+    const ext = process.env.IMAGE_EXT || 'png';
+    const url = `${process.env.CLOUDFRONT_DOMAIN}/${dir}/${prompt}/${key}-${prompt}-${image_order}.${ext}`;
 
     return url;
 };

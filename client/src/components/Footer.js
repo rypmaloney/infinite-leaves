@@ -18,9 +18,6 @@ export default function Footer(props) {
                     intervalDuration={intervalDuration}
                     intervalStartTime={intervalStartTime}
                 />
-                <p className='text-xs align-bottom my-auto'>
-                    Hover over image to see caption.
-                </p>
             </div>
         </div>
     );
